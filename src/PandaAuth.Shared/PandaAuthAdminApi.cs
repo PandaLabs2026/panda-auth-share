@@ -39,6 +39,8 @@ public static class PandaAuthAdminApi
 
     public const string Users = Prefix + "/users";
 
+    public const string TenantTotpPolicy = Prefix + "/tenant-totp-policy";
+
     public const string Roles = Prefix + "/roles";
 
     public static string User(string id) => $"{Users}/{Uri.EscapeDataString(id)}";
@@ -389,3 +391,7 @@ public sealed record AdminSeenCursorRequest(long LastAuditId);
 public sealed record AdminClientOptions(IReadOnlyList<AdminOptionGroup> PermissionGroups);
 
 public sealed record AdminOptionGroup(string Group, IReadOnlyList<string> Options);
+
+public sealed record AdminTenantTotpPolicy(bool Available, bool Required, long Revision);
+
+public sealed record AdminTenantTotpPolicyRequest(bool? Required, long Revision);
