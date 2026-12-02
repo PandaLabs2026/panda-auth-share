@@ -41,6 +41,21 @@ public static class PandaAuthAdminApi
 
     public const string TenantTotpPolicy = Prefix + "/tenant-totp-policy";
 
+    public const string TenantApplicationAdminApps = Prefix + "/tenant-application-admin/apps";
+    public const string TenantApplicationAdminAccountTemplate = TenantApplicationAdminApps + "/{instanceKey}/accounts/{subject}";
+
+    public static string TenantApplicationAdminAccount(string instanceKey, string subject)
+        => $"{TenantApplicationAdminApps}/{EscapeApplicationAdminSegment(instanceKey)}/accounts/{EscapeApplicationAdminSegment(subject)}";
+
+    private static string EscapeApplicationAdminSegment(string value)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(value);
+        if (value is "." or "..")
+            throw new ArgumentException("A route segment cannot be a dot segment.", nameof(value));
+
+        return Uri.EscapeDataString(value);
+    }
+
     public const string Roles = Prefix + "/roles";
 
     public static string User(string id) => $"{Users}/{Uri.EscapeDataString(id)}";
