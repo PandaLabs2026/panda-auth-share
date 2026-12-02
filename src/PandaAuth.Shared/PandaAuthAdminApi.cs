@@ -77,6 +77,8 @@ public static class PandaAuthAdminApi
 
     public static string RoleClaim(string roleId, long claimId) => $"{RoleClaims(roleId)}/{claimId}";
 
+    public const string Applications = Prefix + "/applications";
+
     // ---- 客户端管理 ----
     public const string Clients = Prefix + "/clients";
 
@@ -126,6 +128,8 @@ public static class AdminAuditAction
 
     public const string UserDeactivate = "user.deactivate";
 
+    public const string ApplicationCreate = "application.create";
+
     public const string ClientUpdateUris = "client.update_uris";
 
     public const string ClientUpdatePermissions = "client.update_permissions";
@@ -145,6 +149,10 @@ public static class AdminAuditAction
 // 序列化走 ASP.NET Core 默认 camelCase JSON；时间统一 DateTimeOffset（ISO 8601）。
 
 public sealed record AdminPageResult<T>(IReadOnlyList<T> Items, int Total, int Page, int PageSize);
+
+public sealed record AdminCreateApplicationRequest(string? Key, string? DisplayName, string? AdminUrl);
+
+public sealed record AdminApplicationSummary(string Key, string DisplayName, string AdminUrl, string Status);
 
 public sealed record AdminUserSummary(
     string Id,
