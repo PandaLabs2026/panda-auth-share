@@ -12,6 +12,9 @@ public static class PandaAuthClaims
     public const string Nickname = "nickname";
     public const string DisplayName = "display_name";
 
+    /// <summary>Access-token only. Each value is an application key and role key joined by a slash.</summary>
+    public const string ApplicationRole = "panda:application_role";
+
     /// <summary>由服务端校验后写入的租户 ID；浏览器不得自行提交或覆盖。</summary>
     public const string TenantId = "panda:tenant_id";
 

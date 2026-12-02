@@ -84,6 +84,7 @@ public static class PandaAuthAdminApi
     public const string ApplicationAdministrators = Prefix + "/application-administrators";
     public const string ApplicationRoles = Prefix + "/application-roles";
     public const string ApplicationRoleDelegations = Prefix + "/application-role-delegations";
+    public const string ApplicationRoleGrants = Prefix + "/application-role-grants";
 
     // ---- 客户端管理 ----
     public const string Clients = Prefix + "/clients";
@@ -145,6 +146,7 @@ public static class AdminAuditAction
     public const string ApplicationCreateRole = "application.create_role";
     public const string ApplicationDeleteRole = "application.delete_role";
     public const string ApplicationSetRoleDelegation = "application.set_role_delegation";
+    public const string ApplicationSetRoleGrant = "application.set_role_grant";
 
     public const string ClientUpdateUris = "client.update_uris";
 
@@ -188,6 +190,8 @@ public sealed record AdminDeleteApplicationRoleRequest(string? ApplicationKey, s
 public sealed record AdminApplicationRole(string RoleKey, string DisplayName, bool Protected, IReadOnlyList<string> Resources);
 
 public sealed record AdminSetApplicationRoleDelegationRequest(string? ApplicationKey, string? Subject, string? RoleKey, bool? Allowed);
+
+public sealed record AdminSetApplicationRoleGrantRequest(string? ApplicationKey, string? Subject, string? RoleKey, bool? Granted);
 
 public sealed record AdminUserSummary(
     string Id,
