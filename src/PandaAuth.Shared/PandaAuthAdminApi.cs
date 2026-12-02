@@ -82,6 +82,8 @@ public static class PandaAuthAdminApi
     public const string ApplicationBindings = Prefix + "/application-bindings";
     public const string ApplicationState = Prefix + "/application-state";
     public const string ApplicationAdministrators = Prefix + "/application-administrators";
+    public const string ApplicationRoles = Prefix + "/application-roles";
+    public const string ApplicationRoleDelegations = Prefix + "/application-role-delegations";
 
     // ---- 客户端管理 ----
     public const string Clients = Prefix + "/clients";
@@ -140,6 +142,9 @@ public static class AdminAuditAction
     public const string ApplicationChangeStatus = "application.change_status";
     public const string ApplicationAssignAdministrator = "application.assign_administrator";
     public const string ApplicationRevokeAdministrator = "application.revoke_administrator";
+    public const string ApplicationCreateRole = "application.create_role";
+    public const string ApplicationDeleteRole = "application.delete_role";
+    public const string ApplicationSetRoleDelegation = "application.set_role_delegation";
 
     public const string ClientUpdateUris = "client.update_uris";
 
@@ -174,6 +179,15 @@ public sealed record AdminApplicationStateRequest(string? ApplicationKey, string
 public sealed record AdminApplicationAdministratorRequest(string? ApplicationKey, string? Subject);
 
 public sealed record AdminApplicationAdministrator(string Subject, string UserName, bool Eligible);
+
+public sealed record AdminCreateApplicationRoleRequest(string? ApplicationKey, string? RoleKey, string? DisplayName,
+    bool? Protected, IReadOnlyList<string?>? Resources);
+
+public sealed record AdminDeleteApplicationRoleRequest(string? ApplicationKey, string? RoleKey);
+
+public sealed record AdminApplicationRole(string RoleKey, string DisplayName, bool Protected, IReadOnlyList<string> Resources);
+
+public sealed record AdminSetApplicationRoleDelegationRequest(string? ApplicationKey, string? Subject, string? RoleKey, bool? Allowed);
 
 public sealed record AdminUserSummary(
     string Id,
