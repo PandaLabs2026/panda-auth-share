@@ -79,6 +79,8 @@ public static class PandaAuthAdminApi
 
     public const string Applications = Prefix + "/applications";
 
+    public const string ApplicationBindings = Prefix + "/application-bindings";
+
     // ---- 客户端管理 ----
     public const string Clients = Prefix + "/clients";
 
@@ -130,6 +132,10 @@ public static class AdminAuditAction
 
     public const string ApplicationCreate = "application.create";
 
+    public const string ApplicationBind = "application.bind";
+
+    public const string ApplicationUnbind = "application.unbind";
+
     public const string ClientUpdateUris = "client.update_uris";
 
     public const string ClientUpdatePermissions = "client.update_permissions";
@@ -153,6 +159,10 @@ public sealed record AdminPageResult<T>(IReadOnlyList<T> Items, int Total, int P
 public sealed record AdminCreateApplicationRequest(string? Key, string? DisplayName, string? AdminUrl);
 
 public sealed record AdminApplicationSummary(string Key, string DisplayName, string AdminUrl, string Status);
+
+public sealed record AdminApplicationBinding(string Kind, string Identifier);
+
+public sealed record AdminChangeApplicationBindingRequest(string? ApplicationKey, string? Kind, string? Identifier);
 
 public sealed record AdminUserSummary(
     string Id,
