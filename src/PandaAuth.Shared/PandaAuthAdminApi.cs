@@ -145,6 +145,8 @@ public static class AdminAuditAction
     public const string ApplicationRevokeAdministrator = "application.revoke_administrator";
     public const string ApplicationCreateRole = "application.create_role";
     public const string ApplicationDeleteRole = "application.delete_role";
+    public const string ApplicationEditRole = "application.edit_role";
+    public const string ApplicationConfigureRoleResources = "application.configure_role_resources";
     public const string ApplicationSetRoleDelegation = "application.set_role_delegation";
     public const string ApplicationSetRoleGrant = "application.set_role_grant";
 
@@ -187,7 +189,12 @@ public sealed record AdminCreateApplicationRoleRequest(string? ApplicationKey, s
 
 public sealed record AdminDeleteApplicationRoleRequest(string? ApplicationKey, string? RoleKey);
 
-public sealed record AdminApplicationRole(string RoleKey, string DisplayName, bool Protected, IReadOnlyList<string> Resources);
+public sealed record AdminApplicationRole(string RoleKey, string DisplayName, bool Protected, IReadOnlyList<string> Resources)
+{
+    public string? Description { get; init; }
+}
+
+public sealed record AdminConfigureApplicationRoleResourcesRequest(string? ApplicationKey, string? RoleKey, IReadOnlyList<string?>? Resources);
 
 public sealed record AdminSetApplicationRoleDelegationRequest(string? ApplicationKey, string? Subject, string? RoleKey, bool? Allowed);
 
