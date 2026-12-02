@@ -80,6 +80,8 @@ public static class PandaAuthAdminApi
     public const string Applications = Prefix + "/applications";
 
     public const string ApplicationBindings = Prefix + "/application-bindings";
+    public const string ApplicationState = Prefix + "/application-state";
+    public const string ApplicationAdministrators = Prefix + "/application-administrators";
 
     // ---- 客户端管理 ----
     public const string Clients = Prefix + "/clients";
@@ -135,6 +137,9 @@ public static class AdminAuditAction
     public const string ApplicationBind = "application.bind";
 
     public const string ApplicationUnbind = "application.unbind";
+    public const string ApplicationChangeStatus = "application.change_status";
+    public const string ApplicationAssignAdministrator = "application.assign_administrator";
+    public const string ApplicationRevokeAdministrator = "application.revoke_administrator";
 
     public const string ClientUpdateUris = "client.update_uris";
 
@@ -163,6 +168,12 @@ public sealed record AdminApplicationSummary(string Key, string DisplayName, str
 public sealed record AdminApplicationBinding(string Kind, string Identifier);
 
 public sealed record AdminChangeApplicationBindingRequest(string? ApplicationKey, string? Kind, string? Identifier);
+
+public sealed record AdminApplicationStateRequest(string? ApplicationKey, string? Status);
+
+public sealed record AdminApplicationAdministratorRequest(string? ApplicationKey, string? Subject);
+
+public sealed record AdminApplicationAdministrator(string Subject, string UserName, bool Eligible);
 
 public sealed record AdminUserSummary(
     string Id,
