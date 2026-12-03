@@ -198,7 +198,11 @@ public sealed record AdminConfigureApplicationRoleResourcesRequest(string? Appli
 
 public sealed record AdminSetApplicationRoleDelegationRequest(string? ApplicationKey, string? Subject, string? RoleKey, bool? Allowed);
 
-public sealed record AdminSetApplicationRoleGrantRequest(string? ApplicationKey, string? Subject, string? RoleKey, bool? Granted);
+public sealed record AdminSetApplicationRoleGrantRequest(string? ApplicationKey, string? Subject, string? RoleKey, bool? Granted)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Guid? ExpectedQualificationId { get; init; }
+}
 
 public sealed record AdminUserSummary(
     string Id,
