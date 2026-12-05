@@ -2,7 +2,15 @@ using System.Text.Json.Serialization;
 
 namespace PandaAuth.Shared;
 
-public sealed record TenantApplicationAdminApp(string InstanceKey, string DisplayName);
+public sealed record TenantApplicationAdminApp(string InstanceKey, string DisplayName)
+{
+    public bool WritesEnabled { get; init; }
+}
+
+public sealed record TenantApplicationAdministrator(string Subject, string UserName, long Revision);
+
+public sealed record TenantApplicationAdminAuditEntry(
+    string Subject, string ActorSubject, bool Active, long Revision, DateTimeOffset OccurredAt);
 
 public sealed record TenantApplicationAdminState(bool Active, long Revision);
 
