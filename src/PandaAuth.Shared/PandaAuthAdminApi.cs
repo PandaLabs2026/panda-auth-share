@@ -42,10 +42,18 @@ public static class PandaAuthAdminApi
     public const string TenantTotpPolicy = Prefix + "/tenant-totp-policy";
 
     public const string TenantApplicationAdminApps = Prefix + "/tenant-application-admin/apps";
-    public const string TenantApplicationAdminAccountTemplate = TenantApplicationAdminApps + "/{instanceKey}/accounts/{subject}";
+    public const string TenantApplicationAdminAccountsTemplate = TenantApplicationAdminApps + "/{instanceKey}/accounts";
+    public const string TenantApplicationAdminOperationsTemplate = TenantApplicationAdminApps + "/{instanceKey}/operations";
+    public const string TenantApplicationAdminAccountTemplate = TenantApplicationAdminAccountsTemplate + "/{subject}";
+
+    public static string TenantApplicationAdminAccounts(string instanceKey)
+        => $"{TenantApplicationAdminApps}/{EscapeApplicationAdminSegment(instanceKey)}/accounts";
+
+    public static string TenantApplicationAdminOperations(string instanceKey)
+        => $"{TenantApplicationAdminApps}/{EscapeApplicationAdminSegment(instanceKey)}/operations";
 
     public static string TenantApplicationAdminAccount(string instanceKey, string subject)
-        => $"{TenantApplicationAdminApps}/{EscapeApplicationAdminSegment(instanceKey)}/accounts/{EscapeApplicationAdminSegment(subject)}";
+        => $"{TenantApplicationAdminAccounts(instanceKey)}/{EscapeApplicationAdminSegment(subject)}";
 
     private static string EscapeApplicationAdminSegment(string value)
     {
