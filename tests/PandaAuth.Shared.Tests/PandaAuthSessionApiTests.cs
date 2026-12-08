@@ -12,6 +12,7 @@ public sealed class PandaAuthSessionApiTests
         Assert.Equal("session.revocation", PandaAuthSessionApi.Scope);
         Assert.Equal("admin-session-api", PandaAuthSessionApi.AdminClientId);
         Assert.Equal("me-session-api", PandaAuthSessionApi.MeClientId);
+        Assert.Equal("public-me-session-api", PandaAuthSessionApi.PublicMeClientId);
         Assert.Equal(TimeSpan.FromHours(2), PandaAuthSessionApi.AdminAbsoluteLifetime);
         Assert.Equal(TimeSpan.FromHours(8), PandaAuthSessionApi.MeAbsoluteLifetime);
         Assert.Equal("/session-state/v1", PandaAuthSessionApi.Prefix);
