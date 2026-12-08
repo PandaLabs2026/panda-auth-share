@@ -10,6 +10,7 @@ public static class PandaAuthSessionApi
     public const string Scope = "session.revocation";
     public const string AdminClientId = "admin-session-api";
     public const string MeClientId = "me-session-api";
+    public const string PublicMeClientId = "public-me-session-api";
     public static readonly TimeSpan AdminAbsoluteLifetime = TimeSpan.FromHours(2);
     public static readonly TimeSpan MeAbsoluteLifetime = TimeSpan.FromHours(8);
     public const string Prefix = "/session-state/v1";
