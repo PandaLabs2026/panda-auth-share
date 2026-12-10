@@ -17,4 +17,9 @@ public static class PandaAuthMgmtApi
     // 路由契约（/mgmt/v1 前缀，与 OIDC /connect/* 协议端点显式切割；Auth:Mgmt:Enabled 未启用时整组路由不存在）。
     public const string ClientsRoute = "/mgmt/v1/clients";
     public const string UsersRoute = "/mgmt/v1/users";
+    public const string UsersV2Route = "/mgmt/v2/users";
 }
+
+/// <summary>Read-only account directory entry. Id is the stable account subject.</summary>
+public sealed record ManagementUserSummaryV2(
+    string Id, string? Email, string? DisplayName, UserStatus Status, DateTimeOffset CreatedAt);
