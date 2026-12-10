@@ -336,8 +336,11 @@ public abstract record AdminDisplayNameRequest
             : throw new JsonException("Profile fields must be strings or null.");
 }
 
-/// <summary>注销请求：ConfirmUserName 必须与目标用户名逐字相等（防误触主门禁）。注销为终态。</summary>
-public sealed record AdminDeactivateRequest(string ConfirmUserName);
+/// <summary>注销请求。确认值须逐字匹配目标账号 ID 或旧版客户端使用的用户名。</summary>
+public sealed record AdminDeactivateRequest(string? ConfirmUserName = null)
+{
+    public string? ConfirmUserId { get; init; }
+}
 
 /// <summary>自定义 Claims 请求：仅允许服务端校验通过的 panda:* 命名空间和明确 scope。</summary>
 public sealed record AdminClaimRequest(string ClaimType, string ClaimValue, string Scope);
