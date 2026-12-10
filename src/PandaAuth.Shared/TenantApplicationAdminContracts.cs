@@ -9,6 +9,8 @@ public sealed record TenantApplicationAdminApp(string InstanceKey, string Displa
 
 public sealed record TenantApplicationAdministrator(string Subject, string UserName, long Revision);
 
+public sealed record TenantApplicationAdministratorV2(string Subject, string? DisplayName, long Revision);
+
 public sealed record TenantApplicationAdminAuditEntry(
     string Subject, string ActorSubject, bool Active, long Revision, DateTimeOffset OccurredAt);
 

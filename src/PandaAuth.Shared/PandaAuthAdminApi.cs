@@ -38,6 +38,11 @@ public static class PandaAuthAdminApi
     public const string Session = Prefix + "/session";
 
     public const string Users = Prefix + "/users";
+    public const string UsersV2 = Prefix + "/v2/users";
+    public const string UserV2Template = UsersV2 + "/{id}";
+    public static string UserV2(string id) => $"{UsersV2}/{Uri.EscapeDataString(id)}";
+    public const string UserDeactivateV2Template = UserV2Template + "/deactivate";
+    public static string UserDeactivateV2(string id) => UserV2(id) + "/deactivate";
     private const string PlatformAccessSegment = "/platform-access";
     public const string UserPlatformAccessTemplate = Users + "/{id}" + PlatformAccessSegment;
 
@@ -45,6 +50,10 @@ public static class PandaAuthAdminApi
 
     public const string TenantApplicationAdminApps = Prefix + "/tenant-application-admin/apps";
     public const string TenantApplicationAdminAccountsTemplate = TenantApplicationAdminApps + "/{instanceKey}/accounts";
+    public const string TenantApplicationAdminAccountsV2Template = TenantApplicationAdminAccountsTemplate + "-v2";
+    public static string TenantApplicationAdminAccountsV2(string instanceKey)
+        => TenantApplicationAdminAccounts(instanceKey) + "-v2";
+
     public const string TenantApplicationAdminOperationsTemplate = TenantApplicationAdminApps + "/{instanceKey}/operations";
     public const string TenantApplicationAdminAccountTemplate = TenantApplicationAdminAccountsTemplate + "/{subject}";
 
@@ -189,6 +198,19 @@ public sealed record AdminUserSummary(
 {
     public string? DisplayName { get; init; }
 }
+
+public sealed record AdminUserSummaryV2(
+    string Id, string? Email, string? DisplayName, UserStatus Status, DateTimeOffset CreatedAt);
+
+public sealed record AdminUserDetailV2(
+    string Id, string? Email, bool EmailConfirmed, string? DisplayName, UserStatus Status,
+    IReadOnlyList<string> Roles, DateTimeOffset? LockoutEnd, int AccessFailedCount, bool TwoFactorEnabled,
+    RegisterChannel RegisterChannel, DateTimeOffset CreatedAt, DateTimeOffset UpdatedAt);
+
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record AdminCreateUserV2Request(string Email, string? DisplayName);
+
+public sealed record AdminCreateUserV2Response(string Id, string Email);
 
 public sealed record AdminRoleSummary(string Id, string Name);
 
@@ -349,6 +371,9 @@ public sealed record AdminDeactivateRequest(string? ConfirmUserName = null)
 {
     public string? ConfirmUserId { get; init; }
 }
+
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record AdminDeactivateV2Request(string ConfirmUserId);
 
 /// <summary>自定义 Claims 请求：仅允许服务端校验通过的 panda:* 命名空间和明确 scope。</summary>
 public sealed record AdminClaimRequest(string ClaimType, string ClaimValue, string Scope);
