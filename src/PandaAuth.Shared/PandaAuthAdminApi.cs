@@ -38,6 +38,8 @@ public static class PandaAuthAdminApi
     public const string Session = Prefix + "/session";
 
     public const string Users = Prefix + "/users";
+    private const string PlatformAccessSegment = "/platform-access";
+    public const string UserPlatformAccessTemplate = Users + "/{id}" + PlatformAccessSegment;
 
     public const string TenantTotpPolicy = Prefix + "/tenant-totp-policy";
 
@@ -71,6 +73,8 @@ public static class PandaAuthAdminApi
     public static string UserStatus(string id) => $"{Users}/{Uri.EscapeDataString(id)}/status";
 
     public static string UserResetPassword(string id) => $"{Users}/{Uri.EscapeDataString(id)}/reset-password";
+
+    public static string UserPlatformAccess(string id) => User(id) + PlatformAccessSegment;
 
     public static string UserRoles(string id) => $"{Users}/{Uri.EscapeDataString(id)}/roles";
 
@@ -138,6 +142,8 @@ public static class AdminAuditAction
     public const string UserResetPassword = "user.reset_password";
 
     public const string UserUpdateRoles = "user.update_roles";
+
+    public const string UserSetPlatformAccess = "user.set_platform_access";
 
     public const string UserUnlock = "user.unlock";
 
