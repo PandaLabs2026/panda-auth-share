@@ -87,6 +87,8 @@ public static class PandaAuthAdminApi
     // 契约正本见元仓 ADR 2026-10-11（admin-user-sessions-and-sorting）。
     public static string UserSessions(string id) => $"{Users}/{Uri.EscapeDataString(id)}/sessions";
 
+    public static string UserEmailRecovery(string id) => $"{Users}/{Uri.EscapeDataString(id)}/email-recovery";
+
     public static string UserProfile(string id) => $"{Users}/{Uri.EscapeDataString(id)}/profile";
 
     public static string UserResetTwoFactor(string id) => $"{Users}/{Uri.EscapeDataString(id)}/reset-2fa";
@@ -150,6 +152,8 @@ public static class AdminAuditAction
     public const string UserRevokeTokens = "user.revoke_tokens";
 
     public const string UserUpdateProfile = "user.update_profile";
+
+    public const string UserEmailRecoveryRequested = "user.email_recovery_requested";
 
     public const string UserResetTwoFactor = "user.reset_2fa";
 
@@ -224,6 +228,9 @@ public sealed record AdminUserSession(
 public sealed record AdminResetPasswordRequest(string? NewPassword);
 
 public sealed record AdminResetPasswordResponse(string Password);
+
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record AdminEmailRecoveryRequest(string NewEmail);
 
 /// <summary>
 /// 管理端建号请求。Password 空/缺省时服务端生成合规随机密码；GrantAdminRole 创建后立即授予 admin 角色。
