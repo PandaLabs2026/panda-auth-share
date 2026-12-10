@@ -247,6 +247,7 @@ public sealed record AdminCreateUserRequest : AdminDisplayNameRequest
     public string? Email { get; init; }
     public string? Password { get; init; }
     public bool GrantAdminRole { get; init; }
+    public bool ActivateByEmail { get; init; }
 }
 
 /// <summary>建号响应；Password 仅在服务端生成时返回一次，管理员指定密码时不回传明文。</summary>
