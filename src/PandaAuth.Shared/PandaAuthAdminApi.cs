@@ -38,6 +38,11 @@ public static class PandaAuthAdminApi
     public const string Session = Prefix + "/session";
 
     public const string Users = Prefix + "/users";
+    public const string UsersV2 = Prefix + "/v2/users";
+    public const string UserV2Template = UsersV2 + "/{id}";
+    public static string UserV2(string id) => $"{UsersV2}/{Uri.EscapeDataString(id)}";
+    public const string UserDeactivateV2Template = UserV2Template + "/deactivate";
+    public static string UserDeactivateV2(string id) => UserV2(id) + "/deactivate";
     private const string PlatformAccessSegment = "/platform-access";
     public const string UserPlatformAccessTemplate = Users + "/{id}" + PlatformAccessSegment;
 
@@ -45,6 +50,10 @@ public static class PandaAuthAdminApi
 
     public const string TenantApplicationAdminApps = Prefix + "/tenant-application-admin/apps";
     public const string TenantApplicationAdminAccountsTemplate = TenantApplicationAdminApps + "/{instanceKey}/accounts";
+    public const string TenantApplicationAdminAccountsV2Template = TenantApplicationAdminAccountsTemplate + "-v2";
+    public static string TenantApplicationAdminAccountsV2(string instanceKey)
+        => TenantApplicationAdminAccounts(instanceKey) + "-v2";
+
     public const string TenantApplicationAdminOperationsTemplate = TenantApplicationAdminApps + "/{instanceKey}/operations";
     public const string TenantApplicationAdminAccountTemplate = TenantApplicationAdminAccountsTemplate + "/{subject}";
 
@@ -86,6 +95,8 @@ public static class PandaAuthAdminApi
     // 在线会话只读视图（Valid refresh_token 投影，Payload/ReferenceId 不出服务端）：
     // 契约正本见元仓 ADR 2026-10-11（admin-user-sessions-and-sorting）。
     public static string UserSessions(string id) => $"{Users}/{Uri.EscapeDataString(id)}/sessions";
+
+    public static string UserEmailRecovery(string id) => $"{Users}/{Uri.EscapeDataString(id)}/email-recovery";
 
     public static string UserProfile(string id) => $"{Users}/{Uri.EscapeDataString(id)}/profile";
 
@@ -151,6 +162,8 @@ public static class AdminAuditAction
 
     public const string UserUpdateProfile = "user.update_profile";
 
+    public const string UserEmailRecoveryRequested = "user.email_recovery_requested";
+
     public const string UserResetTwoFactor = "user.reset_2fa";
 
     public const string UserDeactivate = "user.deactivate";
@@ -185,6 +198,19 @@ public sealed record AdminUserSummary(
 {
     public string? DisplayName { get; init; }
 }
+
+public sealed record AdminUserSummaryV2(
+    string Id, string? Email, string? DisplayName, UserStatus Status, DateTimeOffset CreatedAt);
+
+public sealed record AdminUserDetailV2(
+    string Id, string? Email, bool EmailConfirmed, string? DisplayName, UserStatus Status,
+    IReadOnlyList<string> Roles, DateTimeOffset? LockoutEnd, int AccessFailedCount, bool TwoFactorEnabled,
+    RegisterChannel RegisterChannel, DateTimeOffset CreatedAt, DateTimeOffset UpdatedAt);
+
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record AdminCreateUserV2Request(string Email, string? DisplayName);
+
+public sealed record AdminCreateUserV2Response(string Id, string Email);
 
 public sealed record AdminRoleSummary(string Id, string Name);
 
@@ -225,6 +251,9 @@ public sealed record AdminResetPasswordRequest(string? NewPassword);
 
 public sealed record AdminResetPasswordResponse(string Password);
 
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record AdminEmailRecoveryRequest(string NewEmail);
+
 /// <summary>
 /// 管理端建号请求。Password 空/缺省时服务端生成合规随机密码；GrantAdminRole 创建后立即授予 admin 角色。
 /// </summary>
@@ -247,6 +276,7 @@ public sealed record AdminCreateUserRequest : AdminDisplayNameRequest
     public string? Email { get; init; }
     public string? Password { get; init; }
     public bool GrantAdminRole { get; init; }
+    public bool ActivateByEmail { get; init; }
 }
 
 /// <summary>建号响应；Password 仅在服务端生成时返回一次，管理员指定密码时不回传明文。</summary>
@@ -336,8 +366,14 @@ public abstract record AdminDisplayNameRequest
             : throw new JsonException("Profile fields must be strings or null.");
 }
 
-/// <summary>注销请求：ConfirmUserName 必须与目标用户名逐字相等（防误触主门禁）。注销为终态。</summary>
-public sealed record AdminDeactivateRequest(string ConfirmUserName);
+/// <summary>注销请求。确认值须逐字匹配目标账号 ID 或旧版客户端使用的用户名。</summary>
+public sealed record AdminDeactivateRequest(string? ConfirmUserName = null)
+{
+    public string? ConfirmUserId { get; init; }
+}
+
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record AdminDeactivateV2Request(string ConfirmUserId);
 
 /// <summary>自定义 Claims 请求：仅允许服务端校验通过的 panda:* 命名空间和明确 scope。</summary>
 public sealed record AdminClaimRequest(string ClaimType, string ClaimValue, string Scope);
