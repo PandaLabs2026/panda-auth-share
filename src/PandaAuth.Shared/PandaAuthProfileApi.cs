@@ -8,6 +8,10 @@ public static class PandaAuthProfileApi
 {
     public const string Self = "/api/profile/v1/self";
     public const string Avatar = Self + "/avatar";
+    public const string HostedSecurity = Self + "/hosted-security";
+    public const string HostedSecurityPage = "/public/me/hosted-security";
+    public const string HostedSecurityMfa = "/account/security/mfa/user";
+    public const string HostedSecurityTicketHeader = "X-Panda-Security-Handoff";
     public const string ContactEmail = Self + "/contact-email";
     public const string ContactEmailChallenges = ContactEmail + "/challenges";
     public const string ContactEmailConfirmation = ContactEmail + "/confirmation";
@@ -17,6 +21,13 @@ public static class PandaAuthProfileApi
     public const string OrganizationMember = Organizations + "/{organizationKey}/members/{memberKey}";
     public const string OrganizationAvatar = OrganizationMember + "/avatar";
 }
+
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record HostedSecurityRequest([property: JsonPropertyName("state"), JsonRequired] string State);
+
+public sealed record HostedSecurityTicket([property: JsonPropertyName("ticket")] string Ticket);
+
+public sealed record HostedSecurityCompletion([property: JsonPropertyName("location")] string Location);
 
 /// <summary>Only these profile fields can be explicitly shared with a registered organization.</summary>
 public static class ProfileFields
