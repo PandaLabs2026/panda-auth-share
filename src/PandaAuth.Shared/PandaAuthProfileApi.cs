@@ -11,7 +11,6 @@ public static class PandaAuthProfileApi
     public const string HostedSecurity = Self + "/hosted-security";
     public const string HostedSecurityPage = "/public/me/hosted-security";
     public const string HostedSecurityMfa = "/account/security/mfa/user";
-    public const string HostedSecurityComplete = HostedSecurityMfa + "/complete";
     public const string HostedSecurityTicketHeader = "X-Panda-Security-Handoff";
     public const string ContactEmail = Self + "/contact-email";
     public const string ContactEmailChallenges = ContactEmail + "/challenges";
