@@ -35,7 +35,7 @@ Shared constants and model definitions exist; they are not a complete client int
 
 ## Build
 
-Use the .NET SDK selected by [global.json](global.json) (10.0.404, exact stable SDK). This repository can be built without the private coordination repository. Commands below run from this repository root.
+Use the .NET SDK selected by [global.json](global.json) (10.0.405, exact stable SDK). This repository can be built without the private coordination repository. Commands below run from this repository root.
 
 ```bash
 dotnet build PandaAuth.Shared.slnx
