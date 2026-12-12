@@ -35,7 +35,7 @@ PandaAuth 跨进程共享契约层。源码位于 [PandaAuth.Shared](src/PandaAu
 
 ## 构建
 
-需要 .NET SDK，版本选择见本仓 [global.json](global.json)（10.0.404，精确匹配稳定SDK）。本仓可脱离私有元仓独立构建。以下命令在本仓根目录执行。
+需要 .NET SDK，版本选择见本仓 [global.json](global.json)（10.0.405，精确匹配稳定SDK）。本仓可脱离私有元仓独立构建。以下命令在本仓根目录执行。
 
 ```bash
 dotnet build PandaAuth.Shared.slnx
