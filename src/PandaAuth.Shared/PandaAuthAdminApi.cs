@@ -203,11 +203,19 @@ public sealed record AdminUserSummary(
     public string? DisplayName { get; init; }
 }
 
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record AdminApplicationChange(
+    [property: JsonRequired] string ApplicationKey,
+    [property: JsonRequired] bool Enabled,
+    [property: JsonRequired] long ExpectedVersion);
+
 public sealed record AdminUserSummaryV2(
     string Id, string? Email, string? DisplayName, UserStatus Status, DateTimeOffset CreatedAt)
 {
     // Null denotes an older issuer. An empty list means no explicit assignments.
     public IReadOnlyList<string>? Applications { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyDictionary<string, long>? EditableGrantVersions { get; init; }
     public IReadOnlyList<string>? IdentityRoles { get; init; }
     public bool? EmailConfirmed { get; init; }
 }
