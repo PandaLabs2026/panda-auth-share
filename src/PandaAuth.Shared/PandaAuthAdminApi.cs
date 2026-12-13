@@ -204,7 +204,13 @@ public sealed record AdminUserSummary(
 }
 
 public sealed record AdminUserSummaryV2(
-    string Id, string? Email, string? DisplayName, UserStatus Status, DateTimeOffset CreatedAt);
+    string Id, string? Email, string? DisplayName, UserStatus Status, DateTimeOffset CreatedAt)
+{
+    // Null denotes an older issuer. An empty list means no explicit assignments.
+    public IReadOnlyList<string>? Applications { get; init; }
+    public IReadOnlyList<string>? IdentityRoles { get; init; }
+    public bool? EmailConfirmed { get; init; }
+}
 
 public sealed record AdminUserDetailV2(
     string Id, string? Email, bool EmailConfirmed, string? DisplayName, UserStatus Status,
