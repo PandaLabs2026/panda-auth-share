@@ -43,6 +43,10 @@ public static class PandaAuthAdminApi
     public static string UserV2(string id) => $"{UsersV2}/{Uri.EscapeDataString(id)}";
     public const string UserDeactivateV2Template = UserV2Template + "/deactivate";
     public static string UserDeactivateV2(string id) => UserV2(id) + "/deactivate";
+    public const string UserApplicationGrantsTemplate = UserV2Template + "/application-grants";
+    public static string UserApplicationGrants(string id) => UserV2(id) + "/application-grants";
+    public const string AccountAdminApplication = "account-admin";
+    public const string IdentityAdminApplication = "identity-admin";
     private const string PlatformAccessSegment = "/platform-access";
     public const string UserPlatformAccessTemplate = Users + "/{id}" + PlatformAccessSegment;
 

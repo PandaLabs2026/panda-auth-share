@@ -25,6 +25,8 @@ public sealed class PandaAuthAdminApiPathTests
     public void Reserved_characters_never_leak_into_query_or_extra_segments()
     {
         var adversarial = "u?redirect=/evil&x=1/../../admin";
+        Assert.Equal("/admin-api/v2/users/u%3Fredirect%3D%2Fevil%26x%3D1%2F..%2F..%2Fadmin/application-grants",
+            PandaAuthAdminApi.UserApplicationGrants(adversarial));
 
         // UserClaims 是多层拼接代表：转义后整个 id 仍是**单一路径段**——? 不拆 query、
         // / 不增段、.. 无法导航；这正是裸插值下 HttpClient Uri 规范化会放大的注入面。
@@ -41,6 +43,7 @@ public sealed class PandaAuthAdminApiPathTests
         // 合法 id（无保留字符）转义为幂等：既有调用方（server 侧 Created Location、
         // admin BFF 转发、SDK）行为不变——这是「纯转义、无回退」的锁线。
         Assert.Equal($"/admin-api/users/{id}", PandaAuthAdminApi.User(id));
+        Assert.Equal($"/admin-api/v2/users/{id}/application-grants", PandaAuthAdminApi.UserApplicationGrants(id));
         Assert.Equal($"/admin-api/users/{id}/status", PandaAuthAdminApi.UserStatus(id));
         Assert.Equal($"/admin-api/users/{id}/reset-password", PandaAuthAdminApi.UserResetPassword(id));
         Assert.Equal($"/admin-api/users/{id}/roles", PandaAuthAdminApi.UserRoles(id));
