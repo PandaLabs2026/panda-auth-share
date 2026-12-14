@@ -22,3 +22,5 @@ The internal v2 users API adds GET and PUT on the application-grants subresource
 ## Unreleased directory fields
 
 The v2 directory may return email confirmation, applications, editable grant versions, identity roles and an optional security summary. Missing fields mean unavailable. Only independently authorized identity requests receive the summary. Its nullable activeSsoSessions counts registered shared sign-ins, excluding expired, revoked and superseded sessions. It does not count devices or refresh tokens. Existing sessions enter the inventory at renewal. Consumers must tolerate older responses and must never infer write access from directory data. Restore compatible readers before removing fields. No package version was published for these additions.
+
+The additional pandamade-admin grant key controls admission to the management client only. It does not confer StaffGrant. Keep versioned enforcement active after cutover. A compatible rollback must still check the issued grant version and reject revoked tickets.

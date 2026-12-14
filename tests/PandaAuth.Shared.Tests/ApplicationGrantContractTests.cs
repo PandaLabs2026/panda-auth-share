@@ -17,6 +17,7 @@ public sealed class ApplicationGrantContractTests
     [InlineData(PandaAuthAdminApi.IdentityAdminApplication)]
     [InlineData(PandaAuthAdminApi.AccountAdminApplication)]
     [InlineData(PandaAuthAdminApi.CloudConsoleApplication)]
+    [InlineData(PandaAuthAdminApi.PandaMadeAdminApplication)]
     public void ExplicitRevocationCarriesTheExpectedVersion(string application)
     {
         var change = new AdminApplicationChange(application, false, 3);

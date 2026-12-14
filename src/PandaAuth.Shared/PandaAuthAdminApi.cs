@@ -46,6 +46,7 @@ public static class PandaAuthAdminApi
     public const string UserApplicationGrantsTemplate = UserV2Template + "/application-grants";
     public static string UserApplicationGrants(string id) => UserV2(id) + "/application-grants";
     public const string AccountAdminApplication = "account-admin";
+    public const string PandaMadeAdminApplication = "pandamade-admin";
     public const string CloudConsoleApplication = "cloud-console";
     public const string IdentityAdminApplication = "identity-admin";
     private const string PlatformAccessSegment = "/platform-access";
