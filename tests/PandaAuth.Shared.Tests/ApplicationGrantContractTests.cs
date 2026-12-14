@@ -13,10 +13,13 @@ public sealed class ApplicationGrantContractTests
     public void MissingAndUnexpectedFieldsCannotImplicitlyChangeAccess(string input) =>
         Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<AdminApplicationChange>(input, JsonSerializerOptions.Web));
 
-    [Fact]
-    public void ExplicitRevocationCarriesTheExpectedVersion()
+    [Theory]
+    [InlineData(PandaAuthAdminApi.IdentityAdminApplication)]
+    [InlineData(PandaAuthAdminApi.AccountAdminApplication)]
+    [InlineData(PandaAuthAdminApi.CloudConsoleApplication)]
+    public void ExplicitRevocationCarriesTheExpectedVersion(string application)
     {
-        var change = new AdminApplicationChange(PandaAuthAdminApi.IdentityAdminApplication, false, 3);
+        var change = new AdminApplicationChange(application, false, 3);
         var json = JsonSerializer.Serialize(change, JsonSerializerOptions.Web);
         Assert.Equal(change, JsonSerializer.Deserialize<AdminApplicationChange>(json, JsonSerializerOptions.Web));
     }
