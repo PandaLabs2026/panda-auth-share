@@ -210,9 +210,15 @@ public sealed record AdminApplicationChange(
     [property: JsonRequired] bool Enabled,
     [property: JsonRequired] long ExpectedVersion);
 
+// Unexpired, unrevoked shared sign-ins recorded by the issuer. Null when tracking is disabled.
+public sealed record AdminUserSecuritySummary(
+    bool TotpBound, int? ActiveSsoSessions, string? LatestEvent, DateTimeOffset? LatestEventAt);
+
 public sealed record AdminUserSummaryV2(
     string Id, string? Email, string? DisplayName, UserStatus Status, DateTimeOffset CreatedAt)
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AdminUserSecuritySummary? Security { get; init; }
     // Null denotes an older issuer. An empty list means no explicit assignments.
     public IReadOnlyList<string>? Applications { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

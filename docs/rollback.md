@@ -18,3 +18,7 @@ Share 是被多仓引用的跨进程契约库，不是常驻服务；契约职�
 ## Unreleased application grants
 
 The internal v2 users API adds GET and PUT on the application-grants subresource. Both are disabled until operators are explicitly configured. PUT requires a separate operation proof bound to the user, application, desired state and expected version. Existing routes are unchanged. Disable writes before reverting a consumer. Keep the grant rows and audit history. Once enforcement starts, only roll back to a version that honors revocations.
+
+## Unreleased directory fields
+
+The v2 directory may return email confirmation, applications, editable grant versions, identity roles and an optional security summary. Missing fields mean unavailable. Only independently authorized identity requests receive the summary. Its nullable activeSsoSessions counts registered shared sign-ins, excluding expired, revoked and superseded sessions. It does not count devices or refresh tokens. Existing sessions enter the inventory at renewal. Consumers must tolerate older responses and must never infer write access from directory data. Restore compatible readers before removing fields. No package version was published for these additions.
