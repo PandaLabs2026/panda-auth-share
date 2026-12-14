@@ -13,3 +13,14 @@ Share 是被多仓引用的跨进程契约库，不是常驻服务；契约职�
 ## 验收与证据
 
 记录变更涉及的消费者、对齐后的 Share/消费者提交或版本以及各消费者验证结果。契约有破坏性影响时按元仓规则补充版本说明与兼容决策。
+
+
+## Unreleased application grants
+
+The internal v2 users API adds GET and PUT on the application-grants subresource. Both are disabled until operators are explicitly configured. PUT requires a separate operation proof bound to the user, application, desired state and expected version. Existing routes are unchanged. Disable writes before reverting a consumer. Keep the grant rows and audit history. Once enforcement starts, only roll back to a version that honors revocations.
+
+## Unreleased directory fields
+
+The v2 directory may return email confirmation, applications, editable grant versions, identity roles and an optional security summary. Missing fields mean unavailable. Only independently authorized identity requests receive the summary. Its nullable activeSsoSessions counts registered shared sign-ins, excluding expired, revoked and superseded sessions. It does not count devices or refresh tokens. Existing sessions enter the inventory at renewal. Consumers must tolerate older responses and must never infer write access from directory data. Restore compatible readers before removing fields. No package version was published for these additions.
+
+The additional pandamade-admin grant key controls admission to the management client only. It does not confer StaffGrant. Keep versioned enforcement active after cutover. A compatible rollback must still check the issued grant version and reject revoked tickets.

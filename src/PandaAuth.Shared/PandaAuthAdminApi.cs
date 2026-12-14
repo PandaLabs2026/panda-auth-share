@@ -43,6 +43,12 @@ public static class PandaAuthAdminApi
     public static string UserV2(string id) => $"{UsersV2}/{Uri.EscapeDataString(id)}";
     public const string UserDeactivateV2Template = UserV2Template + "/deactivate";
     public static string UserDeactivateV2(string id) => UserV2(id) + "/deactivate";
+    public const string UserApplicationGrantsTemplate = UserV2Template + "/application-grants";
+    public static string UserApplicationGrants(string id) => UserV2(id) + "/application-grants";
+    public const string AccountAdminApplication = "account-admin";
+    public const string PandaMadeAdminApplication = "pandamade-admin";
+    public const string CloudConsoleApplication = "cloud-console";
+    public const string IdentityAdminApplication = "identity-admin";
     private const string PlatformAccessSegment = "/platform-access";
     public const string UserPlatformAccessTemplate = Users + "/{id}" + PlatformAccessSegment;
 
@@ -199,8 +205,28 @@ public sealed record AdminUserSummary(
     public string? DisplayName { get; init; }
 }
 
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record AdminApplicationChange(
+    [property: JsonRequired] string ApplicationKey,
+    [property: JsonRequired] bool Enabled,
+    [property: JsonRequired] long ExpectedVersion);
+
+// Unexpired, unrevoked shared sign-ins recorded by the issuer. Null when tracking is disabled.
+public sealed record AdminUserSecuritySummary(
+    bool TotpBound, int? ActiveSsoSessions, string? LatestEvent, DateTimeOffset? LatestEventAt);
+
 public sealed record AdminUserSummaryV2(
-    string Id, string? Email, string? DisplayName, UserStatus Status, DateTimeOffset CreatedAt);
+    string Id, string? Email, string? DisplayName, UserStatus Status, DateTimeOffset CreatedAt)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AdminUserSecuritySummary? Security { get; init; }
+    // Null denotes an older issuer. An empty list means no explicit assignments.
+    public IReadOnlyList<string>? Applications { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyDictionary<string, long>? EditableGrantVersions { get; init; }
+    public IReadOnlyList<string>? IdentityRoles { get; init; }
+    public bool? EmailConfirmed { get; init; }
+}
 
 public sealed record AdminUserDetailV2(
     string Id, string? Email, bool EmailConfirmed, string? DisplayName, UserStatus Status,
