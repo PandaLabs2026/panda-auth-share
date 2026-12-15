@@ -16,6 +16,9 @@ public static class PandaAuthSessionApi
     public const string Prefix = "/session-state/v1";
     public const string Check = Prefix + "/check";
     public const string Revoke = Prefix + "/revoke";
+    public const string SsoList = Prefix + "/sso/list";
+    public const string SsoRevokeOthers = Prefix + "/sso/revoke-others";
+    public const string AllOtherSessions = "others";
     public const string SsoCheck = Prefix + "/sso/check";
     public const string SsoRevoke = Prefix + "/sso/revoke";
     // Storage partition, never an OAuth client identity. Legacy client partitions remain isolated.
@@ -30,3 +33,7 @@ public sealed record SessionStateCheckRequest(string SessionId);
 public sealed record SessionStateCheckResponse(bool Revoked);
 
 public sealed record SessionStateRevokeRequest(string SessionId);
+
+public sealed record BrowserSessionListRequest(string Subject, string SessionId);
+public sealed record BrowserSessionRevokeRequest(string Subject, string SessionId, string Target);
+public sealed record BrowserSessionEntry(string Selector, bool Current, DateTimeOffset ExpiresAt);

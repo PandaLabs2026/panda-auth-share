@@ -6,6 +6,17 @@ namespace PandaAuth.Shared.Tests;
 public sealed class PandaAuthSessionApiTests
 {
     [Fact]
+    public void Browser_directory_exposes_only_scoped_selection_and_expiry()
+    {
+        Assert.Equal("/session-state/v1/sso/list", PandaAuthSessionApi.SsoList);
+        Assert.Equal("/session-state/v1/sso/revoke-others", PandaAuthSessionApi.SsoRevokeOthers);
+        Assert.Equal("others", PandaAuthSessionApi.AllOtherSessions);
+        var entry = new BrowserSessionEntry("selection", true, DateTimeOffset.UnixEpoch);
+        var json = System.Text.Json.JsonSerializer.SerializeToElement(entry, System.Text.Json.JsonSerializerOptions.Web);
+        Assert.Equal(["selector", "current", "expiresAt"], json.EnumerateObject().Select(p => p.Name).ToArray());
+    }
+
+    [Fact]
     public void Session_state_routes_and_scope_are_stable_contracts()
     {
         Assert.Equal("panda-session-api", PandaAuthSessionApi.Audience);
