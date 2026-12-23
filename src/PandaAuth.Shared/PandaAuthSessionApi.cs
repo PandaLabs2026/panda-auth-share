@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace PandaAuth.Shared;
 
 /// <summary>
@@ -36,4 +38,19 @@ public sealed record SessionStateRevokeRequest(string SessionId);
 
 public sealed record BrowserSessionListRequest(string Subject, string SessionId);
 public sealed record BrowserSessionRevokeRequest(string Subject, string SessionId, string Target);
-public sealed record BrowserSessionEntry(string Selector, bool Current, DateTimeOffset ExpiresAt);
+public sealed record BrowserSessionEntry(string Selector, bool Current, DateTimeOffset ExpiresAt)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public BrowserSessionDetails? Details { get; init; }
+}
+
+// Display only. No raw agent, address, location, version string or device identifier.
+public sealed record BrowserSessionDetails(
+    DateTimeOffset FirstSignedInAt, DateTimeOffset LastValidatedAt,
+    SessionSystem? System, SessionBrowser? Browser);
+
+[JsonConverter(typeof(JsonStringEnumConverter<SessionSystem>))]
+public enum SessionSystem { Windows, MacOS, Linux, Android, IOS, ChromeOS }
+
+[JsonConverter(typeof(JsonStringEnumConverter<SessionBrowser>))]
+public enum SessionBrowser { Edge, Chrome, Firefox, Safari, Opera }

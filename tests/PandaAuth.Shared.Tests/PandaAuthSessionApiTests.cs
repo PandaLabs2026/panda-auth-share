@@ -6,6 +6,24 @@ namespace PandaAuth.Shared.Tests;
 public sealed class PandaAuthSessionApiTests
 {
     [Fact]
+    public void OptionalDeviceDetailsContainOnlyCoarseCategoriesAndTimes()
+    {
+        var now = DateTimeOffset.UtcNow;
+        var entry = new BrowserSessionEntry("selector", true, now.AddHours(2))
+        {
+            Details = new(now.AddMinutes(-1), now, SessionSystem.Android, SessionBrowser.Firefox)
+        };
+        var options = System.Text.Json.JsonSerializerOptions.Web;
+        var json = System.Text.Json.JsonSerializer.SerializeToElement(entry, options);
+        var details = json.GetProperty("details");
+        Assert.Equal(["firstSignedInAt", "lastValidatedAt", "system", "browser"],
+            details.EnumerateObject().Select(p => p.Name).ToArray());
+        Assert.Equal("Android", details.GetProperty("system").GetString());
+        Assert.Equal("Firefox", details.GetProperty("browser").GetString());
+        Assert.Equal(entry, System.Text.Json.JsonSerializer.Deserialize<BrowserSessionEntry>(json.GetRawText(), options));
+    }
+
+    [Fact]
     public void Browser_directory_exposes_only_scoped_selection_and_expiry()
     {
         Assert.Equal("/session-state/v1/sso/list", PandaAuthSessionApi.SsoList);

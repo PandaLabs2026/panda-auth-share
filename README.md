@@ -66,3 +66,5 @@ During the Pandy rename dual-accept window (Meta ADR-092) `TenantCanonicalHost.T
 ### Browser session directory (unreleased)
 
 The additive `PandaAuthSessionApi` list and revoke-others contracts are restricted to the standalone account session client. Existing clients retain their check and revoke contracts. Selectors are scoped to a single login. They are neither session IDs nor credentials.
+
+SSO directory v1 (source preview) adds optional `details` with first sign-in, last Auth validation and coarse system/browser categories. Older rows omit it. Selection and revocation are unchanged. No package release.
