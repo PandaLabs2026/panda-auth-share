@@ -83,7 +83,11 @@ public sealed record SelfProfileDto(
     [property: JsonPropertyName("biography")] string? Biography,
     [property: JsonPropertyName("hasAvatar")] bool HasAvatar,
     [property: JsonPropertyName("contactEmail")] ProfileContactEmailDto ContactEmail,
-    [property: JsonPropertyName("revision")] string Revision);
+    [property: JsonPropertyName("revision")] string Revision)
+{
+    [JsonPropertyName("accountNumber"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? AccountNumber { get; init; }
+}
 
 /// <summary>Undefined means absent; JSON null means explicitly supplied null. Server validates values and duplicates.</summary>
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
