@@ -8,6 +8,7 @@ public static class PandaAuthProfileApi
 {
     public const string Self = "/api/profile/v1/self";
     public const string Avatar = Self + "/avatar";
+    public const string Language = Self + "/language";
     public const string HostedSecurity = Self + "/hosted-security";
     public const string HostedSecurityPage = "/public/me/hosted-security";
     public const string HostedSecurityMfa = "/account/security/mfa/user";
@@ -28,6 +29,9 @@ public sealed record HostedSecurityRequest([property: JsonPropertyName("state"),
 public sealed record HostedSecurityTicket([property: JsonPropertyName("ticket")] string Ticket);
 
 public sealed record HostedSecurityCompletion([property: JsonPropertyName("location")] string Location);
+
+/// <summary>A null read means the account has not set a language.</summary>
+public sealed record ProfileLanguageDto([property: JsonPropertyName("language")] string? Language);
 
 /// <summary>Only these profile fields can be explicitly shared with a registered organization.</summary>
 public static class ProfileFields
