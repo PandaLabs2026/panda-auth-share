@@ -7,6 +7,15 @@ namespace PandaAuth.Shared.Tests;
 public sealed class SelfProfileContractTests
 {
     [Fact]
+    public void TimeZoneUsesPrivateSelfRouteAndExplicitNullForDevice()
+    {
+        Assert.Equal("/api/profile/v1/self/time-zone", PandaAuthProfileApi.TimeZone);
+        var options = new JsonSerializerOptions { DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull };
+        Assert.Equal("""{"timeZone":null}""", JsonSerializer.Serialize(new ProfileTimeZoneDto(null), options));
+        Assert.Equal("""{"timeZone":"Asia/Shanghai"}""", JsonSerializer.Serialize(new ProfileTimeZoneDto("Asia/Shanghai")));
+    }
+
+    [Fact]
     public void Self_projection_uses_exact_private_wire_shape()
     {
         var dto = new SelfProfileDto(null, null, false,
